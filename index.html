@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>点菜小主 - 浪漫双人餐</title>
+
+    <!-- PWA & Mobile Optimization -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点菜小主">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ff9a9e">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <h1>欢迎回来</h1>
+            <p>请选择当前使用者，订单会自动提醒另一位</p>
+            <div class="login-actions">
+                <button class="primary-btn" onclick="handleLoginSelection('杨先生')">杨先生</button>
+                <button class="secondary-btn" onclick="handleLoginSelection('颜女士')">颜女士</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-toast" class="toast-banner"></div>
+
+    <!-- Main Content Area -->
+    <main id="app">
+        <section id="menu-section" class="page-section active">
+            <header>
+                <div class="header-top-row">
+                    <div>
+                        <h1>🍽️ 浪漫菜单</h1>
+                        <p>挑选你心动的美味吧</p>
+                    </div>
+                    <div class="user-panel">
+                        <span id="current-user-name" class="user-badge">未登录</span>
+                        <button class="switch-user-btn" onclick="switchUser()">切换</button>
+                    </div>
+                </div>
+                <div id="current-user-hint" class="user-hint">请选择当前使用者</div>
+            </header>
+
+            <div id="menu-category-tabs" class="category-tabs">
+                <button class="category-chip active">全部</button>
+            </div>
+
+            <div class="menu-section-container">
+                <h2>今日菜单</h2>
+                <div id="menu-list" class="menu-grid">
+                    <div class="loading-state">正在连接厨房...</div>
+                </div>
+            </div>
+
+            <div class="order-section-container">
+                <h2>我的购物车</h2>
+                <div id="menu-cart-area">
+                    <div class="empty-state">购物车空空如也</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="order-section" class="page-section">
+            <header>
+                <h1>📝 历史订单</h1>
+            </header>
+
+            <div class="order-section-container">
+                <h2>历史订单</h2>
+                <div id="order-history-area">
+                    <div class="loading-state">加载中...</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kitchen-section" class="page-section">
+            <header>
+                <h1>🍳 浪漫厨房</h1>
+                <p>为主厨添加一道新菜品</p>
+            </header>
+            <form id="add-dish-form" class="form-container">
+                <div class="input-group">
+                    <label for="dish-name">菜品名称 *</label>
+                    <input type="text" id="dish-name" placeholder="例如：草莓塔" required>
+                </div>
+                <div class="input-group">
+                    <label for="dish-category">菜品分类 *</label>
+                    <select id="dish-category" required>
+                        <option value="炒菜">炒菜</option>
+                        <option value="干锅">干锅</option>
+                        <option value="青菜">青菜</option>
+                        <option value="凉菜">凉菜</option>
+                        <option value="汤类">汤类</option>
+                        <option value="主食">主食</option>
+                        <option value="甜品">甜品</option>
+                        <option value="未分类">未分类</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="dish-desc">美味描述</label>
+                    <textarea id="dish-desc" rows="3" placeholder="写下这道菜的故事..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="dish-image">上传图片</label>
+                    <div class="image-upload-wrapper">
+                        <input type="file" id="dish-image" accept="image/*">
+                        <div id="image-preview" class="image-preview-box">点击选择图片</div>
+                    </div>
+                </div>
+                <button type="submit" id="save-dish-btn" class="primary-btn">保存菜品</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="tab-bar">
+        <button class="tab-item active" onclick="switchTab('menu-section')">
+            <span class="icon">🍽️</span>
+            <span class="label">菜单</span>
+        </button>
+        <button class="tab-item" onclick="switchTab('order-section')">
+            <div class="icon-wrapper">
+                <span class="icon">📝</span>
+                <span id="cart-badge" class="badge" style="display: none;">0</span>
+            </div>
+            <span class="label">订单</span>
+        </button>
+        <button class="tab-item" onclick="switchTab('kitchen-section')">
+            <span class="icon">🍳</span>
+            <span class="label">厨房</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
